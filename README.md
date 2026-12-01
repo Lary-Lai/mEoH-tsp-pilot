@@ -92,3 +92,11 @@
 ```powershell
 & 'D:\Roco\.runtimes\python310\python.exe' adaptive_distance_factorial.py
 ```
+
+## 长预算质量端验证
+
+`long_budget_quality.py` 在 16 道新 TSP400 题上比较冻结的 `C3_MEOH_15`、Pareto 候选、单目标候选和三个强参照。每题用两个共同随机种子，从同一次运行取 2、5.09、8 和 12 秒的解。以 12 秒时能否超过 `C3_MEOH_15` 为主，并验证 2 秒与 12 秒能否出现排名反转。运行日志和预设规则保存在 `runs/long_budget_quality01/`。
+
+```powershell
+& 'D:\Roco\.runtimes\python310\python.exe' long_budget_quality.py
+```
