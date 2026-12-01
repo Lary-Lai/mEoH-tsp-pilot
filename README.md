@@ -55,3 +55,5 @@
 ## JSON 候选响应恢复
 
 后续搜索可使用 `candidate_response.parse_candidate(content, normalize)`。解析器只去除已观测到的顶层 `"type": "json_object"`，其余字段和取值仍交给原有校验。`recover_online_candidates.py` 从历史响应重建待评估配置，在 `runs/online01_schema_recovery/` 保存候选和校验清单。原在线搜索协议、原始响应和逐批搜索记录用于审计。
+
+运行 `recovery_evaluation.py` 可在原三批搜索题上零 API 补评配置。同场重测三个强参照和各组的冻结候选。每个时间预算比较批内最强参照，补评筛选条件为平均 gap 改善至少 0.25 个百分点且至少赢 3/4 道题。该结果用于筛选，入选候选另用新题复验。结果保存在 `runs/online01_recovery_evaluation/`，重启时读取已完成的逐题区块。
