@@ -70,3 +70,9 @@
 ```
 
 输出位于 `runs/speed_calibration01/` 和 `runs/calibrated_search01/`。搜索遇到 DD2 或运行目录出现 `STOP` 文件时退出。重新执行时会恢复已保存记录。实验汇总与独立验证分开记录。
+
+扩量搜索后的独立复验使用 `calibrated_holdout.py`。对 12 次和 24 次检查点冻结的 32 个新候选及 3 个强参照，在 16 道独立 TSP400 题上串行配对计时。正式判断以 24 次检查点的 MEoH 与 Pareto 对照，以及第二批冻结的两个端点和强参照的比较为准。数据和判定规则保存于 `runs/calibrated_holdout01/`。
+
+```powershell
+& 'D:\Roco\.runtimes\python310\python.exe' calibrated_holdout.py
+```
