@@ -31,3 +31,13 @@
 首轮离线实验记录了各策略的工作种群。后续三组对照共用 `final_archive.freeze`，输入各组所有已评估候选的汇总目标。归档保留完整非支配前沿，冻结顺序优先保留质量端和速度端，有剩余名额时按归一化目标空间距离选取中间点。相同目标值的候选在完整前沿中保留，冻结时占一个名额。
 
 运行 `check_archive.py` 可核对首轮开发集的原始评估、复现最终归档并检查端点、并列、支配和重复记录。回放写入 `runs/pilot01/archive_replay.json`。
+
+## 等预算在线搜索
+
+`online_search.py` 使用同一批起始候选和题目，对比单目标、Pareto 和 MEoH 适配。三组各有三批，每批 12 次生成调用，合计 108 次。通过 RoCo 本地凭据启动器运行，重复执行可复用已保存的响应和计时记录。
+
+```powershell
+& 'D:\Roco\RoCo-main-main\audit\mo_pilot\multitask_eoh\run_with_deepseek.ps1' 'D:\Roco\mEoH-tsp-pilot\online_search.py'
+```
+
+结果位于 `runs/online01/`。每批都记录含起始参照的完整非支配前沿，并从各组新候选中冻结至多三个非支配代表用于独立复验。计时期间发现 DD2 会暂停。连接失败发生在提交记录生成前时可以直接恢复。提交记录已存在而响应缺失时，先核对请求状态再恢复该调用。
