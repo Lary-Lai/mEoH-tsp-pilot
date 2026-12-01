@@ -57,3 +57,16 @@
 后续搜索可使用 `candidate_response.parse_candidate(content, normalize)`。解析器只去除已观测到的顶层 `"type": "json_object"`，其余字段和取值仍交给原有校验。`recover_online_candidates.py` 从历史响应重建待评估配置，在 `runs/online01_schema_recovery/` 保存候选和校验清单。原在线搜索协议、原始响应和逐批搜索记录用于审计。
 
 运行 `recovery_evaluation.py` 可在原三批搜索题上零 API 补评配置。同场重测三个强参照和各组的冻结候选。每个时间预算比较批内最强参照，补评筛选条件为平均 gap 改善至少 0.25 个百分点且至少赢 3/4 道题。该结果用于筛选，入选候选另用新题复验。结果保存在 `runs/online01_recovery_evaluation/`，重启时读取已完成的逐题区块。
+
+## 达标时间校准与扩量搜索
+
+`speed_calibration.py` 在已有开发题上校准两个共同质量目标。候选的速度以达到这两个目标的平均实际用时计，未达标记为 5.09 秒，并单独记录达标率。质量仍以 5.09 秒时的 gap 为目标，同时记录 2 秒、3.5 秒的 gap。固定 12 次迭代的耗时单独记录。
+
+`calibrated_search.py` 使用同样的三组、候选空间和起始池，在三批搜索新题上比较第 12 次和第 24 次调用后的已评估档案。每组每批 24 次，共 216 次。校验兼容已知的 JSON 模式标记。
+
+```powershell
+& 'D:\Roco\.runtimes\python310\python.exe' speed_calibration.py
+& 'D:\Roco\RoCo-main-main\audit\mo_pilot\multitask_eoh\run_with_deepseek.ps1' 'D:\Roco\mEoH-tsp-pilot\calibrated_search.py'
+```
+
+输出位于 `runs/speed_calibration01/` 和 `runs/calibrated_search01/`。搜索遇到 DD2 或运行目录出现 `STOP` 文件时退出。重新执行时会恢复已保存记录。实验汇总与独立验证分开记录。
