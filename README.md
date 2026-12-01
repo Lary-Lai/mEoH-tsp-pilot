@@ -76,3 +76,11 @@
 ```powershell
 & 'D:\Roco\.runtimes\python310\python.exe' calibrated_holdout.py
 ```
+
+## C3_MEOH_15 的独立确认
+
+`confirm_c3_meoh_15.py` 用四种分布各 8 道新 TSP400 题、每题两个共同种子，比较冻结候选 `C3_MEOH_15` 和三个强参照。主要判定为 5.09 秒下的解质量与两档质量目标的达标用时。两个种子先按题合并，再进行分布分层的成对重抽样。协议、逐题数据和结果保存在 `runs/c3_meoh_15_confirm01/`。重启时会复用已经通过负载检查的计时区块。
+
+```powershell
+& 'D:\Roco\.runtimes\python310\python.exe' confirm_c3_meoh_15.py
+```
