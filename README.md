@@ -100,3 +100,11 @@
 ```powershell
 & 'D:\Roco\.runtimes\python310\python.exe' long_budget_quality.py
 ```
+
+## 普通调参验证
+
+`plain_parameter_search.py` 固定自适应距离结构，用三个独立种子各抽样 12 套参数，在四种分布的四道共同开发题上筛选。每个搜索种子冻结一个短预算质量代表，以及满足开发集质量约束的早期速度代表。最终在 16 道新题、每题两个共同随机种子上，与旧参数和 `C3_MEOH_15` 一起复验。`C3_MEOH_15` 仅进入独立复验，不参与调参。全程零 API 调用，文件位于 `runs/plain_parameter_search01/`。
+
+```powershell
+& 'D:\Roco\.runtimes\python310\python.exe' plain_parameter_search.py
+```
