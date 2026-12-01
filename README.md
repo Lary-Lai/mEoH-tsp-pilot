@@ -84,3 +84,11 @@
 ```powershell
 & 'D:\Roco\.runtimes\python310\python.exe' confirm_c3_meoh_15.py
 ```
+
+## 自适应距离的结构与参数对照
+
+`adaptive_distance_factorial.py` 在 24 道新 TSP400 题上比较原始距离和自适应距离两种结构，分别搭配旧、新两套参数。每题使用两个共同随机种子。以 2 秒内的解质量和达到两档早期质量门槛的实际用时区分短预算收益与速度收益，同时保留原两档门槛供对照。协议、配置、计时记录和汇总位于 `runs/adaptive_distance_factorial01/`。
+
+```powershell
+& 'D:\Roco\.runtimes\python310\python.exe' adaptive_distance_factorial.py
+```
