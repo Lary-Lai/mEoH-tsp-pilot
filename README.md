@@ -51,3 +51,7 @@
 ```
 
 实验使用零 API 调用。协议、逐题结果与汇总位于 `runs/online_holdout01/`，完成的逐题计时可在重启时复用。
+
+## JSON 候选响应恢复
+
+后续搜索可使用 `candidate_response.parse_candidate(content, normalize)`。解析器只去除已观测到的顶层 `"type": "json_object"`，其余字段和取值仍交给原有校验。`recover_online_candidates.py` 从历史响应重建待评估配置，在 `runs/online01_schema_recovery/` 保存候选和校验清单。原在线搜索协议、原始响应和逐批搜索记录用于审计。
