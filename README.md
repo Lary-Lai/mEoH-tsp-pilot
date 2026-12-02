@@ -116,3 +116,10 @@
 ```powershell
 & 'D:\Roco\.runtimes\python310\python.exe' prepare_objective_comparison.py
 ```
+
+正式搜索用 `objective_comparison_search.py`，按四个配对搜索种子运行普通调参、单目标 EoH 和 Pareto EoH。每组每个种子限 24 次有效新候选评估，两个 API 组额外记录无效提案和 token。12 次和 24 次的档案都冻结。搜索完成后运行 `objective_comparison_holdout.py`，在预先留出的 24 道题上零 API 复验。运行目录分别为 `runs/objective_comparison01/` 和 `runs/objective_comparison_holdout01/`。
+
+```powershell
+& 'D:\Roco\RoCo-main-main\audit\mo_pilot\multitask_eoh\run_with_deepseek.ps1' 'D:\Roco\mEoH-tsp-pilot\objective_comparison_search.py'
+& 'D:\Roco\.runtimes\python310\python.exe' objective_comparison_holdout.py
+```
