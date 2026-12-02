@@ -108,3 +108,11 @@
 ```powershell
 & 'D:\Roco\.runtimes\python310\python.exe' plain_parameter_search.py
 ```
+
+## 质量单目标与质量–速度双目标对照的准备
+
+`prepare_objective_comparison.py` 冻结普通调参、单目标 EoH 和 Pareto EoH 的共同参数范围、开发集、独立测试集和有效评估预算。它先演练提案校验和选父，再在独立的八道校准题上选择达标时间所用的共同质量门槛。全程零 API 调用。输出位于 `runs/objective_comparison_prep01/`。
+
+```powershell
+& 'D:\Roco\.runtimes\python310\python.exe' prepare_objective_comparison.py
+```
