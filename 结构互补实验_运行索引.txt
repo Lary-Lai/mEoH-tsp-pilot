@@ -1,0 +1,19 @@
+TSP400 结构互补与质量—速度验证
+
+设计文件
+D:\Roco\mEoH-tsp-pilot\实验流程设计_结构互补与双目标搜索_20261202.txt
+
+运行目录
+D:\Roco\实验数据存放（标记时间内容）\20261202_结构互补验证
+
+启动命令（PowerShell）
+& 'D:/Roco/.runtimes/python310/python.exe' 'D:/Roco/mEoH-tsp-pilot/structure_complementarity.py'
+
+续跑命令（PowerShell）
+& 'D:/Roco/.runtimes/python310/python.exe' 'D:/Roco/mEoH-tsp-pilot/structure_complementarity.py' --resume
+
+需要暂停时，在运行目录放置名为 STOP 的文件。程序结束当前候选后保存尝试记录并退出。继续前移走 STOP 文件。恢复从第一个尚未完成的整块开始。同一运行目录只允许一个进程写入。
+
+protocol.json 记录冻结协议。history_summary.json 和 history_per_instance.csv 对应旧候选的互补诊断。development 记录结构筛选。达到晋级门槛时，程序按 frozen_nominees.json 开启 confirmation。state.json 记录断点，resume_acceptance.json 记录恢复验收。summary.json 和 结论.md 汇总本轮结果。
+
+本轮程序只执行零 API 的协议阶段。搜索方法对照作为通过后另行设计的实验。
