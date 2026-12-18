@@ -21,3 +21,6 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local report page previews
+/qa8-*.png
